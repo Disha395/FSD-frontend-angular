@@ -1,0 +1,44 @@
+<div class="form-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <!-- Email -->
+    <div>
+      <label>Email</label>
+      <input type="email" formControlName="email">
+      <small *ngIf="submitted && f['email'].errors">
+        Enter a valid email.
+      </small>
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label>Password</label>
+      <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+        >
+        <button type="button" (click)="togglePassword()">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      <small *ngIf="submitted && f['password'].errors">
+        Password is required.
+      </small>
+    </div>
+
+    <!-- Remember Me -->
+    <div>
+      <label>
+        <input type="checkbox" formControlName="rememberMe">
+        Remember Me
+      </label>
+    </div>
+
+    <button type="submit">Login</button>
+
+  </form>
+</div>
