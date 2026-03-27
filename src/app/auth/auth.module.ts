@@ -4,7 +4,6 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import { RegisterComponent } from './components/auth/register/register.component';
 import { LoginComponent } from './components/auth/login/login.component';
-import {AppRoutingModule} from '../app-routing.module';
 import {AuthRoutingModule} from './auth-routing.module';
 
 @NgModule({
